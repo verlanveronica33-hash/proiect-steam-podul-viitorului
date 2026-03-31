@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghid Instrumente Digitale - Proiect STEAM 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .tools-guide {
+            background: white;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 4px solid #e94560;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .steam-badge {
+            display: inline-flex;
+            gap: 6px;
+            margin-bottom: 15px;
+        }
+
+        .steam-badge span {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .s { background: linear-gradient(135deg, #00b894, #00cec9); }
+        .t { background: linear-gradient(135deg, #0984e3, #74b9ff); }
+        .e { background: linear-gradient(135deg, #fdcb6e, #f39c12); }
+        .a { background: linear-gradient(135deg, #e84393, #fd79a8); }
+        .m { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+
+        .header h1 {
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 50%, #feca57 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .header h2 {
+            color: #16213e;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #636e72;
+            font-size: 14px;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #0984e3;
+        }
+
+        .intro-box h3 {
+            color: #0984e3;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .intro-box p {
+            color: #1565c0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #e94560;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .tool-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #dfe6e9;
+            transition: all 0.3s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+        }
+
+        .tool-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .padlet { background: linear-gradient(135deg, #f9c74f, #f9844a); }
+        .geogebra { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+        .phet { background: linear-gradient(135deg, #00b894, #00cec9); }
+        .canva { background: linear-gradient(135deg, #e84393, #fd79a8); }
+        .docs { background: linear-gradient(135deg, #0984e3, #74b9ff); }
+        .forms { background: linear-gradient(135deg, #fdcb6e, #f39c12); }
+        .tinkercad { background: linear-gradient(135deg, #00cec9, #81ecec); }
+        .sheets { background: linear-gradient(135deg, #00b894, #55efc4); }
+
+        .tool-info h4 {
+            color: #2d3436;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .tool-info span {
+            color: #636e72;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tool-body {
+            padding: 20px;
+            border-top: 2px solid #dfe6e9;
+        }
+
+        .tool-body h5 {
+            color: #667eea;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tool-body p {
+            color: #2d3436;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .usage-steps {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .usage-steps ol {
+            margin-left: 20px;
+            color: #2d3436;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .usage-steps li {
+            margin-bottom: 8px;
+        }
+
+        .phase-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .link-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .link-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffeaa7 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+            border-left: 5px solid #feca57;
+        }
+
+        .tips-section h4 {
+            color: #856404;
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .tip-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .tip-item strong {
+            color: #d68910;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #dfe6e9;
+            font-size: 13px;
+            color: #2d3436;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            color: #00b894;
+            font-weight: bold;
+        }
+
+        .cross-icon {
+            color: #e94560;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+            color: #636e72;
+            font-size: 12px;
+        }
+
+        .footer-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .footer-decoration span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot1 { background: #e94560; }
+        .dot2 { background: #feca57; }
+        .dot3 { background: #00b894; }
+        .dot4 { background: #0984e3; }
+        .dot5 { background: #6c5ce7; }
+
+        .print-hint {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #0984e3;
+        }
+
+        .print-hint p {
+            color: #1565c0;
+            font-size: 13px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .tools-guide {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 15mm;
+            }
+            .print-hint {
+                display: none;
+            }
+            .tool-card:hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tools-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="tools-guide">
+        <!-- Print Hint -->
+        <div class="print-hint">
+            <p>💡 <strong>Sfat:</strong> Pentru a salva ca PDF, apasă Ctrl+P și selectează „Save as PDF". Bifează „Background graphics" pentru culori.</p>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="steam-badge">
+                <span class="s">S</span>
+                <span class="t">T</span>
+                <span class="e">E</span>
+                <span class="a">A</span>
+                <span class="m">M</span>
+            </div>
+            <h1>GHID DE UTILIZARE A INSTRUMENTELOR DIGITALE</h1>
+            <h2>Proiect STEAM: „Podul Viitorului"</h2>
+            <p>Descrierea modului de utilizare în cadrul proiectului</p>
+        </div>
+
+        <!-- Introducere -->
+        <div class="intro-box">
+            <h3>👋 Bun venit în ghidul digital!</h3>
+            <p>Acest document prezintă toate instrumentele digitale utilizate în proiectul STEAM. Fiecare instrument are un scop specific și te ajută să îți organizezi munca, să colaborezi cu echipa și să creezi produse de calitate.</p>
+        </div>
+
+        <!-- Instrumente Principale -->
+        <div class="section">
+            <div class="section-title">
+                🛠️ INSTRUMENTE DIGITALE PRINCIPALE
+            </div>
+
+            <div class="tools-grid">
+
+                <!-- Padlet -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon padlet">P</div>
+                        <div class="tool-info">
+                            <h4>Padlet</h4>
+                            <span>Colaborare & Brainstorming</span>
+                        </div>
+                    </div>
+                    <div class="tool-body">
+                        <h5>📌 Scop în Proiect:</h5>
+                        <p>Colectarea ideilor inițiale, brainstorming colectiv, partajarea resurselor între echipe și documentarea progresului vizual.</p>
+                        
+                        <h5>📝 Cum se Utilizează:</h5>
+                        <div class="usage-steps">
+                            <ol>
+                                <li>Accesează padlet.com și creează cont gratuit</li>
+                                <li>Profesorul creează un Padlet comun pentru clasă</li>
+                                <li>Fiecare echipă postează ideile pe post-it-uri virtuale</li>
+                                <li>Adaugă imagini, link-uri și comentarii la ideile colegilor</li>
+                                <li>Exportă Padlet-ul la final pentru documentare</li>
+                            </ol>
+                        </div>
+
+                        <span class="phase-badge">🚀 Faza: Inițiere</span>
+                        <br>
+                        <a href="https://padlet.com" class="link-button" target="_blank">🔗 Accesează Padlet</a>
+                    </div>
+                </div>
+
+                <!-- GeoGebra -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon geogebra">G</div>
+                        <div class="tool-info">
+                            <h4>GeoGebra</h4>
+                            <span>Matematică & Geometrie</span>
+                        </div>
+                    </div>
+                    <div class="tool-body">
+                        <h5>📐 Scop în Proiect:</h5>
+                        <p>Desenarea și calcularea triunghiurilor pentru structura podului, verificarea proprietăților geometrice și simularea designului înainte de construcție.</p>
+                        
+                        <h5>📝 Cum se Utilizează:</h5>
+                        <div class="usage-steps">
+                            <ol>
+                                <li>Accesează geogebra.org sau descarcă aplicația</li>
+                                <li>Selectează „Geometry" sau „3D Calculator"</li>
+                                <li>Desenează triunghiurile cu instrumentele de construcție</li>
+                                <li>Calculează lungimile, unghiurile și ariile automat</li>
+                                <li>Exportă schița ca imagine pentru raport</li>
+                            </ol>
+                        </div>
+
+                        <span class="phase-badge">📋 Faza: Planificare</span>
+                        <br>
+                        <a href="https://geogebra.org" class="link-button" target="_blank">🔗 Accesează GeoGebra</a>
+                    </div>
+                </div>
+
+                <!-- PhET Simulations -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon phet">P</div>
+                        <div class="tool-info">
+                            <h4>PhET Simulations</h4>
+                            <span>Fizică & Simulări</span>
+                        </div>
+                    </div>
+                    <div class="tool-body">
+                        <h5>⚛️ Scop în Proiect:</h5>
+                        <p>Simularea forțelor care acționează asupra structurilor, înțelegerea echilibrului mecanic și testarea virtuală a designului înainte de construcție fizică.</p>
+                        
+                        <h5>📝 Cum se Utilizează:</h5>
+                        <div class="usage-steps">
+                            <ol>
+                                <li>Accesează phet.colorado.edu</li>
+                                <li>Caută simulările „Forces and Motion" sau „Balancing Act"</li>
+                                <li>Experimentează cu diferite configurații de forțe</li>
+                                <li>Observă cum se comportă structurile sub sarcină</li>
+                                <li>Notează observațiile pentru raportul de fizică</li>
+                            </ol>
+                        </div>
+
+                        <span class="phase-badge">🔨 Faza: Dezvoltare</span>
+                        <br>
+                        <a href="https://phet.colorado.edu" class="link-button" target="_blank">🔗 Accesează PhET</a>
+                    </div>
+                </div>
+
+                <!-- Canva -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon canva">C</div>
+                        <div class="tool-info">
+                            <h4>Canva</h4>
+                            <span>Design & Prezentare</span>
+                        </div>
+                    </div>
+                    <div class="tool-body">
+                        <h5>🎨 Scop în Proiect:</h5>
+                        <p>Crearea prezentărilor finale, designul posterelor, documentarea vizuală a procesului și realizarea materialelor pentru expoziția proiectului.</p>
+                        
+                        <h5>📝 Cum se Utilizează:</h5>
+                        <div class="usage-steps">
+                            <ol>
+                                <li>Accesează canva.com și creează cont gratuit pentru educație</li>
+                                <li>Alege un template de prezentare sau poster</li>
+                                <li>Încarcă pozele din procesul de construcție</li>
+                                <li>Adaugă text, grafice și elemente vizuale</li>
+                                <li>Descarcă ca PDF sau prezintă direct din Canva</li>
+                            </ol>
+                        </div>
+
+                        <span class="phase-badge">🎤 Faza: Prezentare</span>
+                        <br>
+                        <a href="https://canva.com" class="link-button" target="_blank">🔗 Accesează Canva</a>
+                    </div>
+                </div>
+
+                <!-- Google Docs -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon docs">D</div>
+                        <div class="tool-info">
+                            <h4>Google Docs</h4>
+                            <span>Documente & Rapoarte</span>
+                        </div>
+                    </div>
+                    <div class="tool-body">
+                        <h5>📄 Scop în Proiect:</h5>
+                        <p>Redactarea raportului de echipă, documentarea procesului de lucru, partajarea fișelor de planificare și colaborarea în timp real pe același document.</p>
+                        
+                        <h5>📝 Cum se Utilizează:</h5>
+                        <div class="usage-steps">
+                            <ol>
+                                <li>Accesează docs.google.com cu contul Google</li>
+                                <li>Creează un document nou pentru fiecare echipă</li>
+                                <li>Partajează documentul cu toți membrii echipei</li>
+                                <li>Editați simultan și folosiți comentarii pentru feedback</li>
+                                <li>Descarcă ca PDF la final pentru predare</li>
+                            </ol>
+                        </div>
+
+                        <span class="phase-badge">📋 Faza: Toate Fazele</span>
+                        <br>
+                        <a href="https://docs.google.com" class="link-button" target="_blank">🔗 Accesează Google Docs</a>
+                    </div>
+                </div>
+
+                <!-- Google Forms -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon forms">F</div>
+                        <div class="tool-info">
+                            <h4>Google Forms</h4>
+                            <span>Evaluare & Feedback</span>
+                        </div>
+                    </div>
+                    <div class="tool-body">
+                        <h5>📊 Scop în Proiect:</h5>
+                        <p>Colectarea feedback-ului de la elevi, autoevaluarea, evaluarea reciprocă între echipe și sondaje rapide pentru decizii de grup.</p>
+                        
+                        <h5>📝 Cum se Utilizează:</h5>
+                        <div class="usage-steps">
+                            <ol>
+                                <li>Accesează forms.google.com</li>
+                                <li>Creează un formular nou cu întrebările dorite</li>
+                                <li>Alege tipurile de întrebări (scurt, multiplu, scală)</li>
+                                <li>Trimite link-ul elevilor pentru completare</li>
+                                <li>Analizează răspunsurile automat în Google Sheets</li>
+                            </ol>
+                        </div>
+
+                        <span class="phase-badge">💭 Faza: Reflecție</span>
+                        <br>
+                        <a href="https://forms.google.com" class="link-button" target="_blank">🔗 Accesează Google Forms</a>
+                    </div>
+                </div>
+
+                <!-- Tinkercad -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon tinkercad">T</div>
+                        <div class="tool-info">
+                            <h4>Tinkercad</h4>
+                            <span>Modelare 3D</span>
+                        </div>
+                    </div>
+                    <div class="tool-body">
+                        <h5>🏗️ Scop în Proiect:</h5>
+                        <p>Modelarea 3D a podului înainte de construcție, testarea virtuală a designului și vizualizarea structurii din toate unghiurile.</p>
+                        
+                        <h5>📝 Cum se Utilizează:</h5>
+                        <div class="usage-steps">
+                            <ol>
+                                <li>Accesează tinkercad.com și creează cont gratuit</li>
+                                <li>Începe un nou design 3D</li>
+                                <li>Folosește forme geometrice pentru a construi podul</li>
+                                <li>Modifică dimensiunile și pozițiile precis</li>
+                                <li>Exportă ca imagine sau fișier 3D pentru prezentare</li>
+                            </ol>
+                        </div>
+
+                        <span class="phase-badge">🔨 Faza: Dezvoltare (Opțional)</span>
+                        <br>
+                        <a href="https://tinkercad.com" class="link-button" target="_blank">🔗 Accesează Tinkercad</a>
+                    </div>
+                </div>
+
+                <!-- Google Sheets -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon sheets">S</div>
+                        <div class="tool-info">
+                            <h4>Google Sheets</h4>
+                            <span>Calcule & Date</span>
+                        </div>
+                    </div>
+                    <div class="tool-body">
+                        <h5>📈 Scop în Proiect:</h5>
+                        <p>Calculul costurilor materialelor, organizarea datelor din testele de rezistență, crearea graficelor pentru raport și bugetul proiectului.</p>
+                        
+                        <h5>📝 Cum se Utilizează:</h5>
+                        <div class="usage-steps">
+                            <ol>
+                                <li>Accesează sheets.google.com</li>
+                                <li>Creează un tabel cu materialele și prețurile</li>
+                                <li>Folosește formule pentru calcule automate (SUM, AVERAGE)</li>
+                                <li>Inserează grafice pentru vizualizarea datelor</li>
+                                <li>Partajează cu echipa pentru colaborare</li>
+                            </ol>
+                        </div>
+
+                        <span class="phase-badge">📋 Faza: Planificare & Dezvoltare</span>
+                        <br>
+                        <a href="https://sheets.google.com" class="link-button" target="_blank">🔗 Accesează Google Sheets</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Tabel Comparativ -->
+        <div class="section">
+            <div class="section-title">
+                📊 COMPARAȚIE INSTRUMENTE PE FAZE
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Instrument</th>
+                        <th>Inițiere</th>
+                        <th>Planificare</th>
+                        <th>Dezvoltare</th>
+                        <th>Prezentare</th>
+                        <th>Reflecție</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Padlet</strong></td>
+                        <td><span class="check-icon">✓ Principal</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="cross-icon">–</span></td>
+                        <td><span class="cross-icon">–</span></td>
+                        <td><span class="cross-icon">–</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>GeoGebra</strong></td>
+                        <td><span class="cross-icon">–</span></td>
+                        <td><span class="check-icon">✓ Principal</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="cross-icon">–</span></td>
+                        <td><span class="cross-icon">–</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>PhET</strong></td>
+                        <td><span class="cross-icon">–</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓ Principal</span></td>
+                        <td><span class="cross-icon">–</span></td>
+                        <td><span class="cross-icon">–</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Google Docs</strong></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Canva</strong></td>
+                        <td><span class="cross-icon">–</span></td>
+                        <td><span class="cross-icon">–</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓ Principal</span></td>
+                        <td><span class="cross-icon">–</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Google Forms</strong></td>
+                        <td><span class="cross-icon">–</span></td>
+                        <td><span class="cross-icon">–</span></td>
+                        <td><span class="cross-icon">–</span></td>
+                        <td><span class="cross-icon">–</span></td>
+                        <td><span class="check-icon">✓ Principal</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tinkercad</strong></td>
+                        <td><span class="cross-icon">–</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓ Opțional</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="cross-icon">–</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Google Sheets</strong></td>
+                        <td><span class="cross-icon">–</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="cross-icon">–</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Sfaturi Practice -->
+        <div class="tips-section">
+            <h4>💡 SFATURI PRACTICE PENTRU UTILIZARE</h4>
+            <div class="tips-grid">
+                <div class="tip-item">
+                    <strong>🔐 Conturi Google:</strong> Asigură-te că toți elevii au conturi Google pentru educație înainte de începerea proiectului.
+                </div>
+                <div class="tip-item">
+                    <strong>📱 Acces Mobil:</strong> Majoritatea instrumentelor funcționează și pe telefon/tabletă pentru flexibilitate.
+                </div>
+                <div class="tip-item">
+                    <strong>💾 Salvare Automată:</strong> Google Docs/Sheets salvează automat – dar exportă periodic copii de siguranță!
+                </div>
+                <div class="tip-item">
+                    <strong>👥 Partajare:</strong> Setează permisiunile corecte: „Anyone with the link can edit" pentru colaborare.
+                </div>
+                <div class="tip-item">
+                    <strong>🎓 Tutoriale:</strong> Creează scurtături video (2-3 min) pentru fiecare instrument pentru elevi.
+                </div>
+                <div class="tip-item">
+                    <strong>🌐 Internet:</strong> Descarcă PhET offline în caz de probleme de conexiune la internet.
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-decoration">
+                <span class="dot1"></span>
+                <span class="dot2"></span>
+                <span class="dot3"></span>
+                <span class="dot4"></span>
+                <span class="dot5"></span>
+            </div>
+            <p>Proiect Interdisciplinar STEAM | Matematică + Fizică | Clasa a VII-a</p>
+            <p>Anul Școlar 2025 – 2026 | Republica Moldova</p>
+            <p style="margin-top: 10px; font-size: 11px;">Ghid elaborat pentru utilizarea eficientă a instrumentelor digitale în proiectele STEAM</p>
+        </div>
+    </div>
+</body>
+</html>
